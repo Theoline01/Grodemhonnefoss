@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSI1MTIiIHkyPSI1MTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwMDUxMkQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDRENUYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNiZykiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTYgMjU2KSBzY2FsZSgwLjc4KSB0cmFuc2xhdGUoLTIwNyAtMjM2KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjMwIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0yMDcgMTcgTDM5Ny41IDEyNyBWMzQ3IEwyMDcgNDU3IEwxNi41IDM0NyBWMTI3IFoiLz48cGF0aCBkPSJNMTIyIDE2NiBIMjU2IEE0MCA0MCAwIDAgMSAyOTYgMjA2IFYyNjMgQTQwIDQwIDAgMCAxIDI1NiAzMDMgSDEyMiBaIE0xMjIgMjM1IEgxOTkiLz48L2c+PC9zdmc+Cg==" type="image/svg+xml">
+<title>Nye Grødemfoss og Honnefoss</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Figtree:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: saklig og vennlig informasjon fra Dalane Kraft til grunneiere og naboer
+   IDEA: et lyst, luftig prosjektbrev som følger vannet nedover vassdraget
+   PICTURE: flyfoto og store 3D-illustrasjoner i full bredde
+   COLOUR and TYPE: hvit bunn, DK-navigasjonsgradient i toppmeny og tidsplan, logoens grønn–blå gradient som aksent; Figtree i titler, Open Sans i tekst
+   LAYOUT: få bokser, mye luft, store bilder; piltaster hopper mellom seksjoner i møtet */
+:root{color-scheme:light;
+--bg:#f5f7f7;--alt:#eef2f2;--card:#ffffff;
+--ink:#11181a;--mut:#5a6668;--line:#d5ddde;
+--green:#007a5a;--link:#0076a0;--focus:#0087b2;
+--warn:#9a5a0e;--nav1:#00512d;--nav2:#004d5f;--navt:#b8d4cc;
+--mono:"JetBrains Mono",Consolas,"Cascadia Mono",monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Open Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,44px);font-weight:800;margin-bottom:14px}
+h3{font-size:20px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.alt{background:var(--alt)}
+.deep{background:linear-gradient(160deg,var(--nav1),var(--nav2));color:#fff}
+.deep .lead,.deep p{color:var(--navt)}
+.lead{font-size:clamp(18px,1.7vw,21px);color:var(--mut);max-width:62ch;margin-bottom:28px}
+.kick{font-weight:700;color:var(--green);margin-bottom:8px;font-size:15px}
+.deep .kick{color:var(--navt)}
+nav{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,var(--nav1),var(--nav2));color:#fff}
+nav .wrap{display:flex;align-items:center;gap:6px;padding:0 max(5vw,16px);height:56px}
+nav b{display:flex;align-items:center;gap:10px;font-size:15px;white-space:nowrap;margin-right:auto;color:#fff}
+nav b img{width:24px;height:auto}
+nav .scroll{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:8px 10px;border-radius:6px}
+nav a:hover{background:rgba(255,255,255,.08)}nav a.on{background:#14604a}
+#fs{flex:none;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font:600 13px "Open Sans";padding:8px 10px;border-radius:4px;cursor:pointer}
+@media(max-width:900px){nav b{display:none}#fs{display:none}}
+.hero{position:relative;min-height:min(82vh,720px);display:flex;align-items:flex-start;color:#fff;background:#0a2a33 url(img/inline_1.jpg) center 60%/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,30,40,.88) 0%,rgba(0,30,40,.55) 32%,rgba(0,30,40,0) 58%)}
+.hero .wrap{position:relative;width:100%;padding:clamp(28px,4vw,56px) max(5vw,16px) 0}
+.hero .logo{display:block;width:clamp(120px,14vw,190px);height:auto;margin-bottom:clamp(16px,2.4vw,28px)}
+.hero h1{font-size:clamp(36px,6vw,72px);font-weight:800;max-width:15ch}
+.hero p{font-size:clamp(16px,1.6vw,20px);max-width:60ch;color:#e3f0ec;margin-top:14px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.factband{background:var(--nav2);padding:0 max(5vw,16px)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.18);color:#fff}
+.facts div{background:var(--nav2);padding:18px 18px}
+.facts strong{display:block;font:500 clamp(20px,2.2vw,28px)/1.15 var(--mono)}
+.facts span{font-size:14px;color:var(--navt)}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px}
+.card p:last-child{margin:0}
+.card p{color:var(--mut)}
+.deep .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18)}
+.deep .card p{color:var(--navt)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--alt);color:var(--green);margin-bottom:10px}
+.gal{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:8px}
+figure{margin:0}
+figure button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:10px;overflow:hidden}
+figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .4s}
+figure button:hover img{transform:scale(1.03)}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+figcaption b{color:var(--ink)}
+.duo{display:grid;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media(max-width:800px){.duo{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+h3.sub{margin:36px 0 12px;font-size:22px}
+video{width:100%;border-radius:10px;background:#000;display:block}
+.plans{display:grid;gap:20px;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.plans img{aspect-ratio:auto;object-fit:contain;background:#fff;max-height:560px}
+@media(max-width:700px){.plans{grid-template-columns:1fr}}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:var(--bg);font-weight:800;margin-bottom:10px}
+.steps p{color:var(--mut);font-size:15px;margin:0}
+.time{list-style:none;margin:0;padding:0;border-left:3px solid var(--line);margin-left:8px}
+.time li{position:relative;padding:0 0 22px 26px}
+.time li::before{content:"";position:absolute;left:-10px;top:5px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+.time li.done::before{background:#2fb388;border-color:#2fb388}
+.time li.now::before{border-color:#2fb388}
+.time .when{font:500 15px var(--mono);color:#fff;white-space:nowrap}
+.time p{margin:2px 0 0;color:var(--mut)}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{padding:8px 0 8px 30px;border-bottom:1px solid var(--line);position:relative}
+.chk li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--green)}
+.chk.wait li::before{background:none;border:2px solid var(--warn)}
+.news{display:grid;gap:14px}
+.news article{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.news time{font:500 14px/1.9 var(--mono);color:var(--mut);white-space:nowrap}
+.news h3{margin-bottom:4px}
+.news p{color:var(--mut);margin:0}
+@media(max-width:600px){.news article{grid-template-columns:1fr;gap:2px}}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;padding:14px 0;font-size:18px;list-style-position:outside}
+details p{color:var(--mut);max-width:70ch}
+.contact{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:700px){.contact{grid-template-columns:1fr}}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+.small{font-size:14px;color:var(--mut)}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(0,12,16,.94);display:none;align-items:center;justify-content:center;padding:56px 16px 16px;flex-direction:column}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain;background:#fff;border-radius:6px}
+#lb p{color:#dfe9e7;margin-top:10px;text-align:center}
+#lb button{position:absolute;top:10px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;font:700 22px Arial;cursor:pointer}
+a{color:var(--link)}
+button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;transition:border-color .2s,transform .2s}
+button.card:hover{border-color:var(--green);transform:translateY(-2px)}
+.more{margin-top:auto;padding-top:12px;font-weight:700;font-size:15px;color:var(--green)}
+.more::after{content:" →"}
+dialog#anl{width:min(880px,94vw);max-height:90vh;padding:0;border:0;border-radius:10px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog#anl::backdrop{background:rgba(0,15,20,.7)}
+#anl .top{position:relative}
+#anl .pic img,#anl .pic svg{display:block;width:100%;aspect-ratio:16/7;object-fit:cover}
+#anl .pic svg{background:#e6f2f5}
+#anl .pic text{font:600 15px "Open Sans",Arial;fill:#11181a}
+#anl .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font:700 22px Arial;cursor:pointer}
+#anl .body{padding:22px clamp(18px,3vw,32px) 28px}
+#anl h2{margin:4px 0 10px;font-size:clamp(24px,3vw,34px)}
+#anl h4{margin:22px 0 8px;font-size:16px;color:var(--green)}
+#anl dl{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);margin:0;border-top:1px solid var(--line)}
+#anl dt,#anl dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line)}
+#anl dt{color:var(--mut);padding-right:14px}
+#anl ul{margin:0;padding-left:20px;color:var(--mut)}
+#anl li{margin:4px 0}
+@media(max-width:600px){#anl dl{grid-template-columns:1fr}#anl dt{border:0;padding-bottom:0;font-size:14px}}
+.pick{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.pc{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:border-color .2s,transform .2s}
+.pc:hover{border-color:var(--green);transform:translateY(-3px)}
+.pc img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover}
+.pc>div{padding:18px 22px 22px}
+.pc h3{font-size:22px}.pc p{color:var(--mut);margin:0}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:22px}
+.kpi div{background:var(--card);padding:16px 18px}
+.kpi strong{display:block;font:500 clamp(20px,2.4vw,28px)/1.15 var(--mono);color:var(--ink);white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mut)}
+@media(max-width:700px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plan1 img{aspect-ratio:auto;object-fit:contain;background:#fff;max-height:640px}
+.anlegg .duo .card{height:100%}
+.maps{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.mapc{padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:zoom-in;transition:border-color .2s}
+.mapc:hover{border-color:var(--green)}
+.mapc img{display:block;width:100%;height:360px;object-fit:contain;background:#fff}
+.mapc span{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:12px 16px;font-size:15px;color:var(--mut)}
+.mapc b{color:var(--ink)}
+.mapc em{font-style:normal;font-weight:700;color:var(--green);margin-left:auto}
+#zv{position:fixed;inset:0;z-index:60;background:#0b1316;display:none;flex-direction:column}
+#zv.open{display:flex}
+#zv .bar{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#132126;color:#e8eeee;flex-wrap:wrap}
+#zv .bar p{margin:0 auto 0 4px;font-size:15px;color:#e8eeee}
+#zv .bar button{min-width:44px;height:44px;border:1px solid #33494f;border-radius:8px;background:#1b2d33;color:#fff;font:700 18px "Open Sans",Arial;cursor:pointer;padding:0 12px}
+#zv .stage{flex:1;overflow:hidden;position:relative;cursor:grab;touch-action:none;background:#fff}
+#zv .stage.drag{cursor:grabbing}
+#zv .stage img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none}
+#zv .load{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;padding:6px 10px;border-radius:6px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+/* ===== Modernisering: lyst tema, Figtree, færre bokser, merkegradient som aksent ===== */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#ffffff;--alt:#f3f7f6;--card:#f3f7f6;--line:#e2e9e8;--grad:linear-gradient(90deg,#00994a,#009cc4);--head:"Figtree","Open Sans","Segoe UI",system-ui,sans-serif}
+h1,h2,h3,summary,.facts strong,.kpi strong,.time .when,.news time,.more,nav b{font-family:var(--head)}
+h2{font-weight:800;letter-spacing:-.02em}
+h3{font-weight:700;letter-spacing:-.01em}
+.hero h1{font-weight:800;letter-spacing:-.025em;max-width:13ch}
+.hero::before{background:linear-gradient(180deg,rgba(0,25,30,.78) 0%,rgba(0,25,30,.35) 30%,rgba(0,25,30,0) 52%)}
+.hero p.intro{font-size:clamp(17px,1.7vw,21px);max-width:44ch}
+.kick{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.01em}
+.kick::before{content:"";width:28px;height:3px;border-radius:2px;background:var(--grad);flex:none}
+.hero .kick::before{background:#fff}
+.factband{background:#fff;border-bottom:1px solid var(--line)}
+.facts{background:none;gap:0;color:var(--ink)}
+.facts div{background:none;padding:22px 18px 22px 0}
+.facts strong{font-weight:800;font-size:clamp(22px,2.4vw,32px);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.facts span{color:var(--mut)}
+.card{border:0;border-radius:16px;background:var(--card)}
+.alt .card,.alt .pc,.alt .mapc{background:#fff}
+button.card{transition:box-shadow .25s,transform .25s}
+button.card:hover,.pc:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,60,70,.12);border-color:transparent}
+.tag{background:#e3f3ec;color:#007a5a}
+.pc{border:0;border-radius:18px;background:var(--card);transition:box-shadow .25s,transform .25s}
+.pc img{aspect-ratio:16/9}
+.kpi{background:none;border:0;border-radius:0;gap:24px;margin:8px 0 30px}
+.kpi div{background:none;padding:0;border-left:3px solid;border-image:linear-gradient(#00994a,#009cc4) 1;padding-left:16px}
+.kpi strong{font-weight:800;font-size:clamp(24px,2.8vw,36px);color:var(--ink)}
+figure button,.mapc{border-radius:16px}
+.mapc{border:0}
+.mapc img{background:#fff}
+.anlegg .gal:has(figure:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.anlegg .gal:has(figure:nth-child(3)) figure:first-child{grid-column:1/-1}
+.anlegg .gal:has(figure:nth-child(3)) figure:first-child img{aspect-ratio:21/9}
+@media(max-width:700px){.anlegg .gal:has(figure:nth-child(3)){grid-template-columns:1fr}}
+.deep .card{background:rgba(255,255,255,.08);border:0}
+.time .when{font-weight:700;font-size:17px;color:#fff}
+.time li::before{background:#004d5f;border-color:rgba(255,255,255,.35)}
+.time{border-left-color:rgba(255,255,255,.25)}
+.news time{font-weight:700;color:#007a5a}
+.chk li::before{background:#00994a}
+details{border-bottom:1px solid var(--line)}
+summary{font-weight:700}
+dialog#anl{background:#fff;border-radius:18px}
+#anl .pic svg{background:#e6f2f5}
+#anl .pic text{fill:#11181a}
+footer{background:var(--alt);border:0}
+@media(max-width:1400px){nav b{font-size:0;gap:0}nav b img{width:26px}}
+.vbanner{display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 16px;background:#fff4d6;color:#5a3d00;font-weight:700;text-decoration:none;border-bottom:1px solid #f0d58a}
+.vbanner[hidden]{display:none}
+.vfilter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.vfilter button{font:600 14px var(--head);border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:99px;cursor:pointer;min-height:40px}
+.vfilter button[aria-pressed=true]{background:#11181a;color:#fff;border-color:#11181a}
+.vliste{display:grid;gap:14px}
+.vcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border-radius:16px;padding:18px 20px;border-left:5px solid var(--c,#007a5a)}
+.vcard .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font:800 20px var(--head)}
+.vcard h3{margin:0 0 4px;font-size:19px}
+.vcard .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mut);margin-bottom:6px}
+.vcard .st{font-weight:700;color:var(--c)}
+.vcard p{margin:0;color:#2a3436}
+.vtom{background:var(--card);border-radius:16px;padding:22px;color:#2a3436}
+.vgamle{margin-top:22px}.vgamle .vcard{opacity:.75}
+.kpi.gain{margin:4px 0 34px}.kpi.gain div:nth-child(2) strong,.kpi.gain div:nth-child(3) strong{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.anlegg .gal.figs:has(figure:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}.anlegg .gal.figs:has(figure:nth-child(3)) figure:first-child{grid-column:auto}.anlegg .gal.figs:has(figure:nth-child(3)) figure:first-child img{aspect-ratio:4/3}
+@media(max-width:800px){.anlegg .gal.figs:has(figure:nth-child(3)){grid-template-columns:1fr}}
+figure button.tlink{display:inline;width:auto;border-radius:0}
+.gal.figs{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}.gal.figs img{aspect-ratio:4/3;object-fit:contain;background:#fff}.gal.figs.one{grid-template-columns:1fr}.gal.figs.one img{aspect-ratio:auto;max-height:620px}
+.tlink{border:0;background:none;padding:0;font:inherit;font-weight:700;color:#007a5a;cursor:zoom-in;text-decoration:underline;text-underline-offset:3px}
+.gal.one{grid-template-columns:1fr}.gal.one img{aspect-ratio:auto;object-fit:contain;background:#fff}
+.gal.duo2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}.gal.duo2 img{aspect-ratio:auto;height:clamp(220px,28vw,380px);object-fit:contain;background:#fff}
+#anl .ex{margin-top:22px}#anl .ex button{display:block;padding:0;border:0;background:none;cursor:zoom-in}#anl .ex img{display:block;max-width:100%;width:520px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+#kart{display:none}
+body.on-kart #kart{display:block;min-height:calc(100vh - 56px)}
+body.on-kart>header,body.on-kart>.factband,body.on-kart>section:not(#kart){display:none}
+.tokart,.tilbake{font-family:var(--head);font-weight:700;text-decoration:none;color:#007a5a}
+.tokart::after{content:" →"}.tilbake::before{content:"← "}
+.kartside .maps .mapc img{height:clamp(320px,42vw,560px)}
+:root,:root[data-theme=dark],:root[data-theme=light]{--mut:#3d494b;--navt:#dcefe8;--ink:#11181a;--green:#007a5a;--link:#0076a0;--focus:#0087b2;--warn:#9a5a0e}
+html,body{color-scheme:light!important}
+.lead{color:#2a3436}
+.card p,.pc p,figcaption,.small,.news p,details p,#anl dt,#anl ul{color:#3d494b}
+.deep .lead,.deep p,.deep .card p,.time p{color:#e4f2ed}
+</style>
+</head>
+<body>
+
+<nav aria-label="Seksjoner"><div class="wrap">
+<b><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MTQgNDcyIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMzAiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTIwNyAxNyBMMzk3LjUgMTI3IFYzNDcgTDIwNyA0NTcgTDE2LjUgMzQ3IFYxMjcgWiIvPjxwYXRoIGQ9Ik0xMjIgMTY2IEgyNTYgQTQwIDQwIDAgMCAxIDI5NiAyMDYgVjI2MyBBNDAgNDAgMCAwIDEgMjU2IDMwMyBIMTIyIFogTTEyMiAyMzUgSDE5OSIvPjwvZz48L3N2Zz4K" alt="">Grødemfoss og Honnefoss</b>
+<div class="scroll">
+<a href="#prosjektet">Prosjektet</a><a href="#grodemfoss">Grødemfoss</a><a href="#honnefoss">Honnefoss</a><a href="#miljo">Miljø</a><a href="#kart">Kart</a><a href="#tidsplan">Tidsplan</a><a href="#varsler">Varsler</a><a href="#oppdateringer">Status</a><a href="#sporsmal">Spørsmål</a><a href="#kontakt">Kontakt</a>
+</div>
+<button id="fs" type="button" title="Fullskjerm for presentasjon. Piltaster eller PgUp/PgDn blar mellom seksjoner.">Fullskjerm</button>
+</div></nav>
+
+<a href="#varsler" id="vbanner" class="vbanner" hidden></a>
+<header class="hero" id="topp">
+<div class="wrap">
+<img class="logo" src="img/inline_2.png" alt="Dalane Kraft" width="936" height="474">
+<h1>Nye Grødemfoss og Honnefoss kraftverk</h1>
+<p class="intro">Hva som bygges, hva det betyr for eiendommene langs traseene, og hvor langt vi har kommet.</p>
+</div>
+</header>
+<div class="factband"><div class="wrap"><div class="facts">
+<div><strong>2 kraftverk</strong><span>Grødemfoss og Honnefoss</span></div>
+<div><strong>2 dammer</strong><span>Smievatn og Honnefoss</span></div>
+<div><strong>Mai 2027</strong><span>Planlagt investeringsbeslutning</span></div>
+<div><strong>Aug. 2027</strong><span>Tidligst oppstart anleggsarbeid</span></div>
+</div>
+</div></div>
+
+<section class="band" id="prosjektet"><div class="wrap">
+<p class="kick">Prosjektet</p>
+<h2>Gamle kraftverk erstattes av nye i de samme fallene</h2>
+<p class="lead">Grødemfoss og Honnefoss kraftverk ble bygget i 1939 og 1956 og har passert sin tekniske levetid. De nye kraftverkene skal utnytte de samme fallene, med større slukeevne og effekt og mer fleksibel produksjon. De gamle anleggene holdes i drift så lenge som mulig mens de nye bygges, og rives når de nye er i drift.</p>
+<div class="kpi gain"><div><strong>ca. 32 GWh</strong><span>Årsproduksjon i dag, begge kraftverk</span></div><div><strong>ca. 38 GWh</strong><span>Forventet årsproduksjon nye kraftverk</span></div><div><strong>+6 GWh</strong><span>Økning per år, ca. 19 %</span></div><div><strong>7,1 → 10,3 MW</strong><span>Samlet installert effekt</span></div></div>
+<div class="pick">
+<a href="#grodemfoss" class="pc"><img src="img/grodem_stasjon_1.jpg" alt=""><div><span class="tag">Anlegg 1</span><h3>Grødemfoss kraftverk og dam Smievatn</h3><p>Fra Smievatnet ned til Svåvatnet · ca. 62 m fall · 7,2 MVA</p><span class="more">Til Grødemfoss</span></div></a>
+<a href="#honnefoss" class="pc"><img src="img/honnefoss_stasjon.jpg" alt=""><div><span class="tag">Anlegg 2</span><h3>Honnefoss kraftverk og dam Honnefoss</h3><p>Fra dammen ved Honnefoss ned til Smievatnet · ca. 40 m fall</p><span class="more">Til Honnefoss</span></div></a>
+</div>
+
+</div></section>
+
+<section class="band alt" id="i-dag"><div class="wrap">
+<p class="kick">Vassdraget i dag</p>
+<h2>Fra Honnefoss til Svåvatnet</h2>
+<p class="lead">Filmen følger vassdraget fra inntaksdammen ved Honnefoss, ned rørgaten til kraftstasjonen og ut i Smievatnet, videre fra Grødemfoss inntaksdam og ned til Svåvatnet.</p>
+<img src="img/hero.jpg" alt="Flyfoto av Grødemvassdraget" style="width:100%;border-radius:16px;display:block">
+<div class="gal" data-gal style="margin-top:24px">
+<figure><button type="button"><img loading="lazy" src="img/dagens_dam.jpg" alt="Dagens dam sett fra luften"></button><figcaption><b>Dagens dam</b></figcaption></figure>
+<figure><button type="button"><img loading="lazy" src="img/dagens_rorgate.jpg" alt="Dagens rørgate langs elva"></button><figcaption><b>Dagens rørgate</b> ligger åpent i terrenget</figcaption></figure>
+<figure><button type="button"><img loading="lazy" src="img/dagens_stasjon.jpg" alt="Dagens kraftstasjon i skogen"></button><figcaption><b>Dagens kraftstasjon</b></figcaption></figure>
+</div>
+</div></section>
+
+<section class="band anlegg" id="grodemfoss"><div class="wrap">
+<p class="kick">Anlegg 1 av 2</p>
+<h2>Nye Grødemfoss kraftverk og dam Smievatn</h2>
+<p class="lead">Ny kraftstasjon ved Svåvatnet, ved siden av dagens stasjon. Vannet tas fra Smievatnet gjennom en ny rørgate som legges i grøft. Dammen ved Smievatnet rehabiliteres og får nytt inntak.</p>
+<div class="kpi"><div><strong>ca. 62 m</strong><span>Brutto fallhøyde</span></div><div><strong>6,0 MW</strong><span>Installert effekt, i dag 4 MW</span></div><div><strong>DN2400</strong><span>GRP-rørgate i grøft</span></div><div><strong>22 kV</strong><span>Nytt nett, fra 15 kV</span></div></div>
+<div class="duo">
+<button type="button" class="card anl" data-anl="grodem"><span class="tag">Kraftverk</span><h3>Grødemfoss kraftverk</h3><p>Stasjon, rørgate, nett og elektro, miljøtiltak og anleggsområder.</p><span class="more">Se anleggsinfo</span></button>
+<button type="button" class="card anl" data-anl="smievatn"><span class="tag">Dam</span><h3>Dam Smievatn</h3><p>Rehabilitering etter dagens krav til damsikkerhet, nytt inntak og lukehus.</p><span class="more">Se anleggsinfo</span></button>
+</div>
+<h3 class="sub">Slik blir det</h3>
+<div class="gal" data-gal>
+<figure><button type="button"><img loading="lazy" src="img/grodem_stasjon_1.jpg" alt="3D-illustrasjon: ny kraftstasjon ved Grødemfoss ved siden av dagens gule stasjon"></button><figcaption><b>Ny kraftstasjon</b> (mørk) ved siden av dagens stasjon (gul)</figcaption></figure>
+<figure><button type="button"><img loading="lazy" src="img/grodem_stasjon_2.jpg" alt="3D-illustrasjon: oversikt over ny stasjon og utløp ved Grødemfoss"></button><figcaption><b>Oversikt</b> over stasjonsområdet</figcaption></figure>
+<figure><button type="button"><img loading="lazy" src="img/grodem_inntak_1.jpg" alt="3D-illustrasjon: nytt inntak og dam ved Smievatnet"></button><figcaption><b>Nytt inntak</b> og dam Smievatn</figcaption></figure>
+<figure><button type="button"><img loading="lazy" src="img/grodem_inntak_2.jpg" alt="3D-illustrasjon: nytt inntak sett fra nedsiden"></button><figcaption><b>Nytt inntak</b> sett fra nedsiden</figcaption></figure>
+</div>
+<h3 class="sub">Inntak og ålepassasje</h3>
+<div class="gal figs" data-gal>
+<figure><button type="button"><img loading="lazy" src="img/grodem_inntak_fig1.jpg" alt="3D-modell av nytt inntak i dammen ved Smievatn, perspektiv 1"></button><figcaption><b>Nytt inntak, perspektiv 1</b> · <button type="button" class="tlink" data-zoom="img/teg_grodem_inntak.jpg" data-lite="img/teg_grodem_inntak_lite.jpg" data-cap="Grødemfoss · Dam og inntak, komponentliste, tegning 134 rev. A">Se hele tegningen</button></figcaption></figure>
+<figure><button type="button"><img loading="lazy" src="img/grodem_inntak_fig2.jpg" alt="3D-modell av nytt inntak i dammen ved Smievatn, perspektiv 2"></button><figcaption><b>Nytt inntak, perspektiv 2</b> · <button type="button" class="tlink" data-zoom="img/teg_grodem_inntak.jpg" data-lite="img/teg_grodem_inntak_lite.jpg" data-cap="Grødemfoss · Dam og inntak, komponentliste, tegning 134 rev. A">Se hele tegningen</button></figcaption></figure>
+<figure><button type="button"><img loading="lazy" src="img/aal_renne_fig.jpg" alt="3D-modell av ålerenne i tre på bukker"></button><figcaption><b>Ålerenne i tre, med hvileplasser</b> · <button type="button" class="tlink" data-zoom="img/aal_renne.jpg" data-lite="img/aal_renne_lite.jpg" data-cap="Grødemfoss · Ålerenne, tegning 141">Se hele tegningen</button></figcaption></figure>
+</div>
+<p class="small" style="margin-top:10px">Illustrasjoner: Bystøl AS. Klikk på et bilde for å forstørre det, eller på «Se hele tegningen» for tegningen med komponentliste og mål.</p>
+<p style="margin-top:28px"><a class="tokart" href="#kart">Se situasjonsplan og arealbruksplan for Grødemfoss</a></p>
+</div></section>
+
+<section class="band alt anlegg" id="honnefoss"><div class="wrap">
+<p class="kick">Anlegg 2 av 2</p>
+<h2>Nye Honnefoss kraftverk og dam Honnefoss</h2>
+<p class="lead">Ny kraftstasjon ved Smievatnet, med vann fra dammen ved Honnefoss gjennom en ny nedgravd rørgate. Dammen får nytt dykket inntak og tappeluke.</p>
+<div class="kpi"><div><strong>ca. 40 m</strong><span>Brutto fallhøyde</span></div><div><strong>DN2200</strong><span>GRP-rørgate i grøft</span></div><div><strong>4,3 MW</strong><span>Installert effekt, i dag 3,1 MW</span></div><div><strong>Ål</strong><span>Rør for vannslipp og ålevandring</span></div></div>
+<div class="duo">
+<button type="button" class="card anl" data-anl="honnefoss"><span class="tag">Kraftverk</span><h3>Honnefoss kraftverk</h3><p>Stasjon, rørgate, nett og anleggsområder.</p><span class="more">Se anleggsinfo</span></button>
+<button type="button" class="card anl" data-anl="damhonne"><span class="tag">Dam</span><h3>Dam Honnefoss</h3><p>Dykket inntak, tappeluke, lukehus og løsning for ålevandring.</p><span class="more">Se anleggsinfo</span></button>
+</div>
+<h3 class="sub">Slik blir det</h3>
+<div class="gal" data-gal>
+<figure><button type="button"><img loading="lazy" src="img/honnefoss_stasjon.jpg" alt="3D-illustrasjon: ny kraftstasjon ved Honnefoss"></button><figcaption><b>Ny kraftstasjon</b> ved Smievatnet</figcaption></figure>
+<figure><button type="button"><img loading="lazy" src="img/honnefoss_inntak.jpg" alt="3D-illustrasjon: dam og nytt inntak ved Honnefoss"></button><figcaption><b>Dam og nytt inntak</b> ved Honnefoss</figcaption></figure>
+</div>
+<h3 class="sub">Inntak og ålepassasje</h3>
+<div class="gal figs one" data-gal>
+<figure><button type="button"><img loading="lazy" src="img/honnefoss_inntak_fig.jpg" alt="3D-modell av dam og inntak ved Honnefoss med ålepassasje gjennom dammen til overvåkingshus"></button><figcaption><b>Dam og inntak med ålepassasje til overvåkingshus</b> · <button type="button" class="tlink" data-zoom="img/teg_honnefoss_inntak.jpg" data-lite="img/teg_honnefoss_inntak_lite.jpg" data-cap="Honnefoss · Inntak og dam, komponentliste, tegning 124 rev. A">Se hele tegningen</button></figcaption></figure>
+</div>
+<p class="small" style="margin-top:10px">Illustrasjon: Bystøl AS. Ålepassasjen går gjennom dammen til et hus med vannmåler og gjennomsiktig rør, slik at ålens vandring kan følges.</p>
+<p style="margin-top:28px"><a class="tokart" href="#kart">Se situasjonsplan og arealbruksplan for Honnefoss</a></p>
+<p class="small" style="margin-top:14px">3D-illustrasjoner og tegninger: Bystøl AS. Foreløpige og kan endres i den videre prosjekteringen. Klikk på et bilde for å se det i stort format.</p>
+</div></section>
+
+
+<section class="band" id="miljo"><div class="wrap">
+<p class="kick">Miljø</p>
+<h2>Hensyn til natur, fisk og trygghet</h2>
+<p class="lead">Prosjektet skal gi bedre forhold for fisk og ål enn i dag, og anleggsarbeidet skal gjøres med minst mulig varige spor i naturen. Arbeidet følges opp gjennom en egen miljøoppfølgingsplan.</p>
+<h3 class="sub">Fisk og vannmiljø</h3>
+<div class="grid">
+<button type="button" class="card anl" data-anl="aal"><h3>Ålevandring</h3><p>Inntak og vandringsløsninger som lar ålen passere dammene og kraftverkene, både opp og ned.</p><span class="more">Se løsningen</span></button>
+<button type="button" class="card anl" data-anl="minste"><h3>Minstevannføring</h3><p>Slipp av minstevannføring fra inntaksmagasinene, slik at elvestrekningene ikke tørrlegges.</p><span class="more">Se løsningen</span></button>
+<button type="button" class="card anl" data-anl="gyte"><h3>Gyteområde for laks</h3><p>Et tilrettelagt gyteområde på ca. 1000 m² ved utløpet fra Grødemfoss kraftverk.</p><span class="more">Se løsningen</span></button>
+</div>
+
+<h3 class="sub">Natur og landskap</h3>
+<div class="grid">
+<div class="card"><h3>Trær og vegetasjon</h3><p>Trær og vegetasjon ryddes i anleggsområdene og langs rørgatetraseene. De midlertidige arealene ryddes, planeres og settes i stand når anleggsarbeidet er ferdig.</p></div>
+<div class="card"><h3>Verdifull natur</h3><p>Områder med naturtyper av stor verdi er kartlagt og vist på situasjonsplanene, slik at det kan tas hensyn til dem i anleggsarbeidet.</p></div>
+<div class="card"><h3>Riving av gamle anlegg</h3><p>Det gjøres en miljøkartlegging før de gamle kraftstasjonene og rørgatene rives, slik at eventuelle miljøfarlige materialer håndteres riktig.</p></div>
+</div>
+<h3 class="sub">Skred, flom og grunnforhold</h3>
+<div class="grid">
+<div class="card"><h3>Skredfare</h3><p>Det er gjort en egen vurdering av skredfare. Fjellsidene ved dammene og kraftstasjonene renskes og sikres som en del av anlegget.</p></div>
+<div class="card"><h3>Flom</h3><p>NVE har krevd nye flomberegninger for hele Grødemvassdraget. De nye anleggene dimensjoneres etter dem, og de tekniske rommene i Grødemfoss kraftstasjon legges over beregnet flomnivå.</p></div>
+<div class="card"><h3>Grunnforhold</h3><p>Det er gjort grunnundersøkelser, og det gjøres supplerende undersøkelser på de nye plasseringene før anleggsstart.</p></div>
+</div>
+</div></section>
+
+<section class="band deep" id="tidsplan"><div class="wrap">
+<p class="kick">Tidsplan</p>
+<h2>Anleggsstart tidligst august 2027, vannfylling høsten 2028</h2>
+<p class="lead">Tidsplanen styres av NVEs behandling. NVE har krevd nye flomberegninger for hele vassdraget, og tar ikke de tekniske planene for dammene til behandling før flomrapporten er godkjent.</p>
+<div class="duo">
+<ol class="time">
+<li class="done"><span class="when">2025</span><p>Planleggingen startet, med Bystøl AS som rådgiver</p></li>
+<li class="done"><span class="when">2026</span><p>Detaljplaner for begge kraftverkene sendt til NVE, søknad om anleggskonsesjon for nettet</p></li>
+<li class="now"><span class="when">Desember 2026</span><p>NVE behandler flomrapporten for hele Grødemvassdraget</p></li>
+<li><span class="when">Januar–april 2027</span><p>Tekniske planer for dammene ferdigstilles og behandles av NVE</p></li>
+<li><span class="when">Mai 2027</span><p>Investeringsbeslutning</p></li>
+<li><span class="when">Juni 2027</span><p>Kontrakter med leverandører og entreprenører</p></li>
+<li><span class="when">August 2027</span><p>Tidligst anleggsstart: rydding, anleggsveier, riggområder og graving av tomtene for kraftstasjonene</p></li>
+<li><span class="when">Høst 2027 – vinter 2028</span><p>Ny rørgate i grøft ved Grødemfoss og fundamenter for begge kraftstasjonene</p></li>
+<li><span class="when">Februar–mai 2028</span><p>Turbiner og innløpsrør monteres, og kraftstasjonene støpes ferdig</p></li>
+<li><span class="when">April–oktober 2028</span><p>Dammer og inntak ved Smievatnet og Honnefoss, ålepassasjer og rørgate ved Honnefoss. Arbeidet gjøres mens magasinene er senket.</p></li>
+<li><span class="when">Høst 2028</span><p>Vannfylling av de nye rørgatene: Honnefoss i september, Grødemfoss i november</p></li>
+<li><span class="when">Våren 2029</span><p>Opprydding, istandsetting og ferdigstillelse av anleggsarbeidene</p></li>
+</ol>
+<div class="card"><h3>Viktig å vite</h3><p>Datoene er planlagte og ikke vedtatt. Anleggsstart forutsetter godkjenning fra NVE og positiv investeringsbeslutning. Byggeperioden bygger på en foreløpig fremdriftsplan og blir justert når entreprenør og leverandører er valgt. Vi oppdaterer denne siden når noe endrer seg.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="varsler"><div class="wrap">
+<p class="kick">Varsler i anleggsområdet</p>
+<h2>Dette skjer i området nå</h2>
+<p class="lead">Her varsler vi om arbeid som påvirker grunneiere, hytteeiere og turfolk: støy fra knuseverk og maskiner, sprengning, arbeid på veiene, anleggstrafikk og stengte stier.</p>
+<div class="vfilter" role="group" aria-label="Filtrer varsler"></div>
+<div id="vliste" class="vliste"></div>
+<details id="vgamle" class="vgamle" hidden><summary>Tidligere varsler</summary><div class="vliste"></div></details>
+</div></section>
+
+<section class="band" id="oppdateringer"><div class="wrap">
+<p class="kick">Oppdateringer</p>
+<h2>Siste nytt fra prosjektet</h2>
+<div class="duo" style="margin-bottom:28px">
+<div><h3>Gjort</h3><ul class="chk" id="done"></ul></div>
+<div><h3>Venter på</h3><ul class="chk wait" id="wait"></ul></div>
+</div>
+<div class="news" id="news"></div>
+<p class="small" style="margin-top:14px">Sist oppdatert <span id="upd"></span>.</p>
+</div></section>
+
+
+<section class="band alt" id="sporsmal"><div class="wrap">
+<p class="kick">Spørsmål og svar</p>
+<h2>Det grunneiere ofte lurer på</h2>
+<details><summary>Når starter arbeidet?</summary><p>Tidligst august 2027, og bare dersom NVE godkjenner planene og Dalane Kraft vedtar investeringen i mai 2027. Varsel om oppstart legges ut på denne nettsiden i god tid, og berørte grunneiere får i tillegg beskjed direkte.</p></details>
+<details><summary>Hva skjer med de gamle anleggene?</summary><p>De gamle kraftverkene holdes i drift så lenge som mulig. Når de nye er i drift, rives og saneres de gamle stasjonene og rørgatene.</p></details>
+</div></section>
+
+<section class="band" id="kontakt"><div class="wrap">
+<p class="kick">Kontakt</p>
+<h2>Spørsmål om prosjektet eller din eiendom</h2>
+<div class="contact">
+<div class="card"><h3>Theoline Blitzner Simons</h3><p>Prosjektleder<br><a href="mailto:theoline.simons@denko.no">theoline.simons@denko.no</a></p></div>
+
+</div>
+</div></section>
+
+<section class="band kartside" id="kart"><div class="wrap">
+<p><a class="tilbake" href="#prosjektet">Tilbake til prosjektet</a></p>
+<p class="kick">Kart og planer</p>
+<h2>Situasjonsplaner, arealbruksplaner og tegninger av inntak</h2>
+<p class="lead">Situasjonsplanen viser nye anlegg, rørgate, veier og rigg- og lagerområder. Arealbruksplanen viser disponibelt areal, midlertidig og permanent inngrep. Klikk på en tegning, og rull, klyp eller bruk + og − for å zoome. Dra for å flytte.</p>
+<h3 class="sub">Grødemfoss kraftverk og dam Smievatn</h3>
+<div class="maps">
+<button type="button" class="mapc" data-zoom="img/sit_grodemfoss.jpg" data-cap="Grødemfoss · Situasjonsplan, tegning 100 rev. F"><img loading="lazy" src="img/sit_grodemfoss_lite.jpg" alt="Situasjonsplan for Grødemfoss"><span><b>Situasjonsplan</b> · tegning 100 rev. F<em>Zoom inn</em></span></button>
+<button type="button" class="mapc" data-zoom="img/areal_grodemfoss_hr.jpg" data-cap="Grødemfoss · Arealbruksplan, tegning 106 rev. F"><img loading="lazy" src="img/areal_grodemfoss_hr_lite.jpg" alt="Arealbruksplan for Grødemfoss"><span><b>Arealbruksplan</b> · tegning 106 rev. F<em>Zoom inn</em></span></button>
+<button type="button" class="mapc" data-zoom="img/teg_grodem_inntak.jpg" data-cap="Grødemfoss · Dam og inntak, komponentliste, tegning 134 rev. A"><img loading="lazy" src="img/teg_grodem_inntak_lite.jpg" alt="Grødemfoss · Dam og inntak, komponentliste, tegning 134 rev. A"><span><b>Dam og inntak</b> · tegning 134 rev. A<em>Zoom inn</em></span></button>
+<button type="button" class="mapc" data-zoom="img/aal_renne.jpg" data-cap="Grødemfoss · Ålerenne, tegning 141"><img loading="lazy" src="img/aal_renne_lite.jpg" alt="Grødemfoss · Ålerenne, tegning 141"><span><b>Ålerenne</b> · tegning 141<em>Zoom inn</em></span></button>
+</div>
+<h3 class="sub">Honnefoss kraftverk og dam Honnefoss</h3>
+<div class="maps">
+<button type="button" class="mapc" data-zoom="img/sit_honnefoss.jpg" data-cap="Honnefoss · Situasjonsplan, tegning 100 rev. B"><img loading="lazy" src="img/sit_honnefoss_lite.jpg" alt="Situasjonsplan for Honnefoss"><span><b>Situasjonsplan</b> · tegning 100 rev. B<em>Zoom inn</em></span></button>
+<button type="button" class="mapc" data-zoom="img/areal_honnefoss_hr.jpg" data-cap="Honnefoss · Arealbruksplan, tegning 106 rev. B"><img loading="lazy" src="img/areal_honnefoss_hr_lite.jpg" alt="Arealbruksplan for Honnefoss"><span><b>Arealbruksplan</b> · tegning 106 rev. B<em>Zoom inn</em></span></button>
+<button type="button" class="mapc" data-zoom="img/teg_honnefoss_inntak.jpg" data-cap="Honnefoss · Inntak og dam, komponentliste, tegning 124 rev. A"><img loading="lazy" src="img/teg_honnefoss_inntak_lite.jpg" alt="Honnefoss · Inntak og dam, komponentliste, tegning 124 rev. A"><span><b>Inntak og dam</b> · tegning 124 rev. A<em>Zoom inn</em></span></button>
+</div>
+<p class="small" style="margin-top:14px">Tegninger: Bystøl AS. Foreløpige og kan endres i den videre prosjekteringen.</p>
+</div></section>
+<footer><div class="wrap">Dalane Kraft AS · Nye Grødemfoss og Honnefoss kraftverk · Illustrasjoner og tegninger: Bystøl AS</div></footer>
+
+<dialog id="anl" aria-labelledby="anl-t"><div class="top"><div class="pic"></div><button type="button" class="x" aria-label="Lukk">×</button></div><div class="body"><span class="tag"></span><h2 id="anl-t"></h2><p class="lead" style="margin-bottom:6px"></p><div class="sec"></div><p class="small" style="margin-top:20px">Kilde: Bystøl AS, situasjonsplaner, arealbruksplaner og stasjonstegninger (2025–2026), og søknad om anleggskonsesjon. Opplysningene er foreløpige og kan endres i videre prosjektering.</p></div></dialog>
+<div id="zv" role="dialog" aria-modal="true" aria-label="Tegning med zoom"><div class="bar"><p></p><button type="button" data-z="-" aria-label="Zoom ut">−</button><button type="button" data-z="+" aria-label="Zoom inn">+</button><button type="button" data-z="fit">Tilpass</button><button type="button" data-z="x" aria-label="Lukk">×</button></div><div class="stage"><img alt=""><span class="load">Laster full oppløsning …</span></div></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Bilde i stort format"><button type="button" aria-label="Lukk">×</button><img alt=""><p></p></div>
+
+<script>
+{
+/* ===== OPPDATER HER: status og nyheter ===== */
+const OPPDATERT = '30. november 2026';
+const GJORT = [
+  'Detaljplaner for begge kraftverkene er sendt til NVE',
+  'Søknad om anleggskonsesjon for nettet er sendt NVE',
+  'Tekniske planer for dammene er nesten ferdige'
+];
+const VENTER = [
+  'NVEs godkjenning av ny flomrapport for hele vassdraget',
+  'NVEs behandling av detaljplaner og anleggskonsesjon',
+  'NVEs behandling av tekniske planer for dammene'
+];
+const NYHETER = [
+  {dato:'1. des. 2026', tittel:'Informasjonsmøte for grunneiere', tekst:'Dalane Kraft presenterte prosjektet, tidsplanen og hvordan avtalene med grunneierne inngås. Denne siden brukes videre til å holde grunneiere og interessenter oppdatert.'},
+  {dato:'Sept. 2026', tittel:'Ny tidsplan', tekst:'Investeringsbeslutningen er planlagt til mai 2027, med tidligst oppstart av grunnarbeid i august 2027.'},
+  {dato:'Mars 2026', tittel:'NVE krever nye flomberegninger', tekst:'NVE krever nye flomberegninger for hele Grødemvassdraget før de tekniske planene for dammene kan behandles. Dette er hovedårsaken til at tidsplanen er forskjøvet.'}
+];
+/* ========================================== */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('upd').textContent = OPPDATERT;
+document.getElementById('done').innerHTML = GJORT.map(t => '<li>' + esc(t) + '</li>').join('');
+document.getElementById('wait').innerHTML = VENTER.map(t => '<li>' + esc(t) + '</li>').join('');
+document.getElementById('news').innerHTML = NYHETER.map(n => '<article><time>' + esc(n.dato) + '</time><div><h3>' + esc(n.tittel) + '</h3><p>' + esc(n.tekst) + '</p></div></article>').join('');
+
+/* ===== ANLEGGSINFO ===== */
+const SVG_AAL = '<svg viewBox="0 0 800 350" role="img" aria-label="Skisse: ål passerer dammen opp gjennom vandringsrør og ned gjennom inntaket"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e07a1f"/></marker></defs><rect x="0" y="120" width="340" height="230" fill="#3f8fb0" opacity=".55"/><rect x="460" y="250" width="340" height="100" fill="#3f8fb0" opacity=".55"/><path d="M330 80 L380 80 L470 350 L330 350Z" fill="#9aa5a8"/><path d="M0 350 L800 350" stroke="#6b5a45" stroke-width="6"/><path d="M600 300 C540 300 500 250 470 200 L420 120 L370 85 L320 120" stroke="#2c7a3f" stroke-width="10" fill="none" stroke-linecap="round" opacity=".85"/><path d="M640 290 C560 285 520 240 490 200 L445 130 L380 100" stroke="#e07a1f" stroke-width="4" fill="none" stroke-dasharray="10 7" marker-end="url(#ah)"/><path d="M250 230 C300 240 330 260 350 300 C380 320 420 300 470 285 C520 275 560 290 640 300" stroke="#e07a1f" stroke-width="4" fill="none" marker-end="url(#ah)"/><text x="20" y="110">Magasin</text><text x="300" y="70">Dam</text><text x="470" y="80">Vandringsløsning, oppvandring</text><text x="520" y="330">Utvandring nedstrøms</text><text x="20" y="335">Prinsippskisse, ikke målestokk</text></svg>';
+const SVG_MIN = '<svg viewBox="0 0 800 350" role="img" aria-label="Skisse: minstevannføring slippes fra dammen ned i elva, mens resten går i rørgaten til kraftstasjonen"><rect x="0" y="100" width="260" height="250" fill="#3f8fb0" opacity=".55"/><path d="M250 70 L290 70 L330 350 L250 350Z" fill="#9aa5a8"/><path d="M330 330 C420 320 480 300 560 310 C640 320 720 300 800 305" stroke="#3f8fb0" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M270 200 L700 120 L760 160" stroke="#2c7a3f" stroke-width="16" fill="none" stroke-linejoin="round"/><rect x="700" y="150" width="90" height="70" fill="#5c6b70"/><circle cx="300" cy="300" r="7" fill="#e07a1f"/><text x="20" y="90">Inntaksmagasin</text><text x="420" y="135">Rørgate til kraftstasjonen</text><text x="690" y="245">Kraftstasjon</text><text x="330" y="290">Slipp av minstevannføring</text><text x="560" y="345">Elva beholder vann</text></svg>';
+const SVG_GYTE = '<svg viewBox="0 0 800 350" role="img" aria-label="Skisse: gyteområde med grus nedstrøms utløpskanalen fra ny kraftstasjon"><rect x="0" y="0" width="800" height="350" fill="#7c9a5c" opacity=".35"/><path d="M0 230 C200 200 300 210 420 225 C560 245 680 250 800 240 L800 350 L0 350Z" fill="#3f8fb0" opacity=".6"/><rect x="80" y="60" width="150" height="100" fill="#5c6b70"/><path d="M155 160 L155 220" stroke="#3f8fb0" stroke-width="22"/><g fill="#c9b38a"><circle cx="280" cy="255" r="9"/><circle cx="310" cy="268" r="7"/><circle cx="345" cy="258" r="10"/><circle cx="380" cy="272" r="8"/><circle cx="415" cy="262" r="9"/><circle cx="450" cy="275" r="7"/><circle cx="485" cy="265" r="10"/><circle cx="520" cy="278" r="8"/><circle cx="300" cy="285" r="8"/><circle cx="360" cy="290" r="9"/><circle cx="430" cy="292" r="8"/><circle cx="500" cy="295" r="9"/></g><text x="70" y="45">Ny kraftstasjon</text><text x="175" y="200">Nedgravd utløpskanal</text><text x="300" y="330">Tilrettelagt gyteområde, ca. 1000 m²</text><text x="640" y="225">Svåvatnet</text></svg>';
+const ANLEGG = {
+ aal:{tag:'Miljø', navn:'Ålevandring', svg:SVG_AAL,
+  ekstra:[['img/grodem_inntak_fig2.jpg','Inntak med ålepassasje ved Smievatn (Grødemfoss)','img/teg_grodem_inntak.jpg'],['img/aal_renne_fig.jpg','Ålerenne ved Grødemfoss','img/aal_renne.jpg'],['img/honnefoss_inntak_fig.jpg','Ålepassasje gjennom dammen ved Honnefoss','img/teg_honnefoss_inntak.jpg']],
+  intro:'Ålen vandrer opp i vassdraget som ung og ned til havet som voksen. Begge veier må gå forbi dammer og kraftverk, og prosjektet har egne løsninger for det på alle tre stedene.',
+  data:[['Dam Honnefoss','PE-rør Ø200 for fremtidig vannslipp og ålevandring, dykket inntak'],['Dam Smievatn','Løsning for opp- og nedvandring av ål ved dammen'],['Grødemfoss','Ålepassasje i omlagt bekk/elv ved stasjonen'],['Ålerenne Grødemfoss','Trerenne på bukker med hvileplasser, festet til fjell og fundament. Bunnen har materiale ålen kan klatre i.'],['Fagråd','Løsningene er utformet med fiskefaglig rådgivning']],
+  deler:[['Hvorfor',['Ål er en sårbar art, og vandringsveiene er viktige for bestanden','Dagens anlegg har ikke tilsvarende løsninger']]]},
+ minste:{tag:'Miljø', navn:'Minstevannføring', svg:SVG_MIN,
+  intro:'En del av vannet slippes forbi kraftverkene og ned i de naturlige elvestrekningene, slik at de ikke tørrlegges.',
+  data:[['Hvor','Fra inntaksmagasinene ved Honnefoss og Smievatnet'],['Hvordan','Slipp gjennom egne rør og luker i dammene'],['Størrelse','Følger vilkårene NVE fastsetter']],
+  deler:[['Hva det betyr',['Elvestrekningene mellom dam og kraftstasjon beholder vann hele året','Bedre forhold for fisk, insekter og vegetasjon langs elva']]]},
+ gyte:{tag:'Miljø', navn:'Gyteområde for laks', svg:SVG_GYTE,
+  intro:'Ved utløpet fra nye Grødemfoss kraftverk tilrettelegges et gyteområde for laks, der grus av riktig størrelse legges ut i elva.',
+  data:[['Plassering','Nedstrøms den nedgravde utløpskanalen fra Grødemfoss kraftverk, mot Svåvatnet'],['Areal','ca. 1000 m²']],
+  deler:[['Hva det betyr',['Laksen får et egnet område å gyte i, nær kraftstasjonen','Området utformes slik at vannet fra kraftverket gir jevn strøm over grusen']]]},
+ grodem:{tag:'Kraftverk', navn:'Nye Grødemfoss kraftverk', bilde:'img/grodem_stasjon_1.jpg',
+  ekstra:[['img/aal_renne_fig.jpg','Ålerenne ved Grødemfoss','img/aal_renne.jpg']],
+  intro:'Ny kraftstasjon ved Svåvatnet, ved siden av dagens stasjon, med vann fra Smievatnet gjennom en ny nedgravd rørgate.',
+  data:[['Inntaksmagasin','Smievatnet, HRV kote 70,41'],['Utløp','Svåvatnet, ca. kote 8,1'],['Brutto fallhøyde','ca. 62 m'],['Installert effekt','6,0 MW (i dag 4 MW), generator 7,2 MVA'],['Rørgate','Ny GRP-rørgate DN2400/DN2200, rør i grøft, delvis langs veg'],['Stasjonsbygg','Maskinsal, kontrollrom, høyspentrom og trafo-rom. Tekniske rom ligger over beregnet flomnivå.']],
+  deler:[['Nett og elektro',['Ny transformator 8,3 MVA, 6,6/22 kV','Stasjonstransformator 100 kVA, 22/0,4 kV','Ca. 18 m 22 kV jordkabel og ny nettstasjon','Nettet oppgraderes fra 15 til 22 kV','Behandles av NVE som anleggskonsesjon etter energiloven']],
+         ['Miljø',['Tilrettelagt gyteområde for laks nedstrøms utløpet, ca. 1000 m²','Ålepassasje i omlagt bekk/elv','Nedgravd utløpskanal']],
+         ['Anleggsperioden',['Rigg- og lagerområder ved stasjon og inntak (fra ca. 400 til 1900 m²)','Massedeponi ved stasjonen, ca. 4000 m²','Midlertidig omkjøring/anleggsvei, ca. 160 m','Eksisterende vei oppgraderes, ny vei til dam og lukehus','Dagens rørgater og stasjon rives når det nye anlegget er i drift']]]},
+ smievatn:{tag:'Dam', navn:'Dam Smievatn', bilde:'img/grodem_inntak_1.jpg',
+  ekstra:[['img/grodem_inntak_fig1.jpg','Nytt inntak i dammen ved Smievatn','img/teg_grodem_inntak.jpg']],
+  intro:'Dammen ved Smievatnet rehabiliteres etter dagens krav til damsikkerhet og får nytt inntak til Grødemfoss kraftverk.',
+  data:[['Magasin','Smievatnet'],['Høyeste regulerte vannstand','Kote 70,41'],['Inntak','Nytt inntak med lukehus under dekke'],['Plan','Teknisk plan for dammen behandles av NVE etter at ny flomrapport for vassdraget er godkjent']],
+  deler:[['Miljø',['Løsning for opp- og nedvandring av ål ved dammen']],
+         ['Anleggsperioden',['Rensk og sikring av fjellsiden ved dammen','Ny vei fram til dam og lukehus','Rigg- og lagerområde ved inntaket']]]},
+ honnefoss:{tag:'Kraftverk', navn:'Nye Honnefoss kraftverk', bilde:'img/honnefoss_stasjon.jpg',
+  intro:'Ny kraftstasjon ved Smievatnet, med vann fra dammen ved Honnefoss gjennom en ny nedgravd rørgate.',
+  data:[['Inntak','Dammen ved Honnefoss, HRV kote 109,95'],['Utløp','Smievatnet, HRV kote 70,41'],['Brutto fallhøyde','ca. 40 m'],['Installert effekt','4,3 MW (i dag 3,1 MW)'],['Rørgate','Ny GRP-rørgate DN2200, overgang mot eksisterende DN2000'],['Nett','Ny nettstasjon og høyspentkabel i grøft']],
+  deler:[['Anleggsperioden',['Rigg- og lagerområder, ca. 500–850 m²','Deponi og midlertidig lager, ca. 1500 m²','Oppgradert vei ca. 65 m og midlertidig anleggsvei ca. 45 m','Rensk og sikring av fjellside','Dagens rørgate og stasjon rives når det nye anlegget er i drift']]]},
+ damhonne:{tag:'Dam', navn:'Dam Honnefoss', bilde:'img/honnefoss_inntak.jpg',
+  ekstra:[['img/honnefoss_inntak_fig.jpg','Dam og inntak ved Honnefoss med ålepassasje','img/teg_honnefoss_inntak.jpg']],
+  intro:'Dammen ved Honnefoss får nytt dykket inntak og tappeluke, og tilrettelegges for ålevandring.',
+  data:[['Høyeste regulerte vannstand','Kote 109,95'],['Inntak','Dykket inntak med tappeluke og tappekulvert'],['Lukehus','Nytt lukehus med adkomst'],['Ålepassasje','Rør gjennom dammen til et overvåkingshus med vannmåler og gjennomsiktig rør, så ålens opp- og nedvandring kan følges'],['Plan','Teknisk plan for dammen behandles av NVE etter at ny flomrapport for vassdraget er godkjent']],
+  deler:[['Miljø',['PE-rør Ø200 for fremtidig vannslipp og ålevandring']],
+         ['Anleggsperioden',['Rensk og sikring av fjellside','Rigg- og lagerområde, ca. 630 m²']]]}
+};
+const dlg = document.getElementById('anl');
+document.querySelectorAll('[data-anl]').forEach(b => b.addEventListener('click', () => {
+  const a = ANLEGG[b.dataset.anl]; if (!a) return;
+  dlg.querySelector('.pic').innerHTML = a.svg || ('<img src="' + esc(a.bilde) + '" alt="' + esc(a.navn) + '">');
+  dlg.querySelector('.tag').textContent = a.tag;
+  dlg.querySelector('h2').textContent = a.navn;
+  dlg.querySelector('.lead').textContent = a.intro;
+  dlg.querySelector('.sec').innerHTML = '<h4>Nøkkeldata</h4><dl>' + a.data.map(([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>').join('') + '</dl>' +
+    a.deler.map(([t, l]) => '<h4>' + esc(t) + '</h4><ul>' + l.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>').join('') +
+    (a.ekstra || []).map(([src, cap, hi]) => '<figure class="ex"><button type="button" data-hi="' + esc(hi || src) + '" data-lite="' + esc(hi ? hi.replace('.jpg', '_lite.jpg') : src) + '"><img src="' + esc(src) + '" alt="' + esc(cap) + '"></button><figcaption>' + esc(cap) + ' · klikk for hele tegningen</figcaption></figure>').join('');
+  try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
+  dlg.scrollTop = 0;
+}));
+dlg.querySelector('.x').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { const b = e.target.closest('.ex button'); if (!b) return; const im = b.querySelector('img'); const cap = b.parentElement.querySelector('figcaption').textContent.replace(' · klikk for hele tegningen', ''); dlg.close(); openZoom(b.dataset.lite, b.dataset.hi, cap, im.alt); });
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+/* ===== ZOOMVISER FOR TEGNINGER ===== */
+const zv = document.getElementById('zv'), st = zv.querySelector('.stage'), zi = st.querySelector('img'), zl = zv.querySelector('.load');
+let sc = 1, tx = 0, ty = 0, fit = 1;
+const apply = () => { zi.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + sc + ')'; };
+const doFit = () => { const W = st.clientWidth, H = st.clientHeight, w = zi.naturalWidth || 1, h = zi.naturalHeight || 1; fit = Math.min(W / w, H / h); sc = fit; tx = (W - w * sc) / 2; ty = (H - h * sc) / 2; apply(); };
+const zoomAt = (f, cx, cy) => { const n = Math.min(Math.max(sc * f, fit * 0.8), fit * 16); tx = cx - (cx - tx) * (n / sc); ty = cy - (cy - ty) * (n / sc); sc = n; apply(); };
+const openZoom = (lite, hiSrc, cap, alt) => {
+  zv.querySelector('.bar p').textContent = cap || '';
+  zv.classList.add('open'); zl.style.display = '';
+  zi.onload = () => { doFit(); zi.onload = null;
+    if (!hiSrc || hiSrc === lite) { zl.style.display = 'none'; return; }
+    const hi = new Image(); hi.onload = () => { const r = zi.naturalWidth / hi.naturalWidth; zi.src = hi.src; sc = sc * r; apply(); zl.style.display = 'none'; }; hi.src = hiSrc; };
+  zi.src = lite; zi.alt = alt || '';
+  zv.querySelector('[data-z="x"]').focus();
+};
+document.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => {
+  const im = b.querySelector('img'); openZoom(im ? im.src : (b.dataset.lite || b.dataset.zoom), b.dataset.zoom, b.dataset.cap, im ? im.alt : b.dataset.cap);
+}));
+const zclose = () => zv.classList.remove('open');
+zv.querySelectorAll('[data-z]').forEach(b => b.addEventListener('click', () => {
+  const z = b.dataset.z, cx = st.clientWidth / 2, cy = st.clientHeight / 2;
+  if (z === '+') zoomAt(1.5, cx, cy); else if (z === '-') zoomAt(1 / 1.5, cx, cy); else if (z === 'fit') doFit(); else zclose();
+}));
+st.addEventListener('wheel', e => { e.preventDefault(); const r = st.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX - r.left, e.clientY - r.top); }, {passive:false});
+st.addEventListener('dblclick', e => { const r = st.getBoundingClientRect(); zoomAt(2, e.clientX - r.left, e.clientY - r.top); });
+const pts = new Map(); let pd = 0;
+st.addEventListener('pointerdown', e => { st.setPointerCapture(e.pointerId); pts.set(e.pointerId, {x:e.clientX, y:e.clientY}); st.classList.add('drag'); });
+st.addEventListener('pointermove', e => {
+  if (!pts.has(e.pointerId)) return;
+  const prev = pts.get(e.pointerId); pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if (pts.size === 1) { tx += e.clientX - prev.x; ty += e.clientY - prev.y; apply(); }
+  else if (pts.size === 2) { const [a, b] = [...pts.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); const r = st.getBoundingClientRect();
+    if (pd) zoomAt(d / pd, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top); pd = d; }
+});
+const up = e => { pts.delete(e.pointerId); pd = 0; if (!pts.size) st.classList.remove('drag'); };
+st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
+addEventListener('resize', () => { if (zv.classList.contains('open')) doFit(); });
+
+/* ===== Egen side for kart (#kart) ===== */
+const route = () => {
+  const k = location.hash === '#kart';
+  const was = document.body.classList.contains('on-kart');
+  document.body.classList.toggle('on-kart', k);
+  if (k && !was) scrollTo(0, 0);
+  if (!k && was && location.hash.length > 1) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+};
+addEventListener('hashchange', route); route();
+
+/* ===== VARSLER I ANLEGGSOMRÅDET – legg nye øverst =====
+   type: stoy | sprengning | vei | stengt | vann | annet
+   fra/til: 'ÅÅÅÅ-MM-DD' (til kan stå tom hvis ukjent)
+   Eksempel:
+   {type:'stoy', fra:'2027-09-06', til:'2027-09-24', sted:'Grødemfoss, ved kraftstasjonen',
+    tittel:'Knuseverk i drift', tekst:'Knuseverk i drift hverdager kl. 07–16. Påregn støy og støv.'},
+*/
+const VARSLER = [
+];
+const VTYPER = {stoy:['Støy','#b45309','♪'], sprengning:['Sprengning','#b91c1c','!'], vei:['Vei og trafikk','#1d4ed8','⇄'], stengt:['Stengt sti eller område','#7c3aed','×'], vann:['Vannstand og vannføring','#0e7490','≈'], annet:['Annet','#007a5a','i']};
+{
+  const today = new Date(); today.setHours(0,0,0,0);
+  const d = x => x ? new Date(x + 'T00:00:00') : null;
+  const fmt = x => d(x).toLocaleDateString('nb-NO', {day:'numeric', month:'short', year:'numeric'});
+  const status = v => { const f = d(v.fra), t = d(v.til); if (t && t < today) return 'Avsluttet'; if (f > today) return 'Kommer'; return 'Pågår'; };
+  const card = v => { const [lab, col, ic] = VTYPER[v.type] || VTYPER.annet; const st = status(v);
+    return '<article class="vcard" style="--c:' + col + '" data-type="' + esc(v.type || 'annet') + '"><div class="ic" aria-hidden="true">' + ic + '</div><div><h3>' + esc(v.tittel) + '</h3><div class="meta"><span class="st">' + st + '</span><span>' + esc(lab) + '</span><span>' + fmt(v.fra) + (v.til ? ' – ' + fmt(v.til) : '') + '</span>' + (v.sted ? '<span>' + esc(v.sted) + '</span>' : '') + '</div><p>' + esc(v.tekst || '') + '</p></div></article>'; };
+  const aktive = VARSLER.filter(v => status(v) !== 'Avsluttet').sort((a, b) => a.fra.localeCompare(b.fra));
+  const gamle = VARSLER.filter(v => status(v) === 'Avsluttet').sort((a, b) => b.fra.localeCompare(a.fra));
+  const liste = document.getElementById('vliste'), fil = document.querySelector('.vfilter');
+  const render = typ => { const vs = aktive.filter(v => !typ || v.type === typ);
+    liste.innerHTML = vs.length ? vs.map(card).join('') : '<div class="vtom"><b>Ingen aktive varsler.</b> Anleggsarbeidet starter tidligst august 2027. Når arbeidet er i gang, varsler vi her om støy, sprengning, arbeid på veiene og stengte områder.</div>'; };
+  const typer = [...new Set(aktive.map(v => v.type))];
+  if (typer.length > 1) { fil.innerHTML = '<button type="button" aria-pressed="true" data-t="">Alle</button>' + typer.map(t => '<button type="button" aria-pressed="false" data-t="' + esc(t) + '">' + esc((VTYPER[t] || VTYPER.annet)[0]) + '</button>').join('');
+    fil.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fil.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render(b.dataset.t); }); }
+  render('');
+  if (gamle.length) { const g = document.getElementById('vgamle'); g.hidden = false; g.querySelector('.vliste').innerHTML = gamle.map(card).join(''); }
+  const nå = aktive.filter(v => status(v) === 'Pågår');
+  if (nå.length) { const bn = document.getElementById('vbanner'); bn.hidden = false; bn.textContent = '⚠ ' + (nå.length === 1 ? nå[0].tittel : nå.length + ' aktive varsler i anleggsområdet') + ' – se varsler'; }
+}
+
+const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbTxt = lb.querySelector('p');
+document.querySelectorAll('[data-gal] figure > button').forEach(b => b.addEventListener('click', () => {
+  const im = b.querySelector('img');
+  lbImg.src = im.src; lbImg.alt = im.alt;
+  lbTxt.textContent = b.parentElement.querySelector('figcaption')?.textContent || '';
+  lb.classList.add('open'); lb.querySelector('button').focus();
+}));
+const close = () => lb.classList.remove('open');
+lb.addEventListener('click', e => { if (e.target !== lbImg) close(); });
+
+const allSecs = () => [document.getElementById('topp'), ...document.querySelectorAll('section[id]')].filter(x => x.offsetParent !== null || x.id === 'kart' && document.body.classList.contains('on-kart'));
+let secs = allSecs();
+addEventListener('hashchange', () => { secs = allSecs(); });
+const links = [...document.querySelectorAll('nav .scroll a')];
+const cur = () => { let i = 0; secs.forEach((s, k) => { if (s.getBoundingClientRect().top <= 90) i = k; }); return i; };
+addEventListener('scroll', () => { const id = secs[cur()].id; links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id)); }, {passive:true});
+addEventListener('keydown', e => {
+  if (dlg.open) return;
+  if (zv.classList.contains('open')) { if (e.key === 'Escape') zclose(); else if (e.key === '+') zoomAt(1.5, st.clientWidth/2, st.clientHeight/2); else if (e.key === '-') zoomAt(1/1.5, st.clientWidth/2, st.clientHeight/2); return; }
+  if (lb.classList.contains('open')) { if (e.key === 'Escape') close(); return; }
+  if (/INPUT|TEXTAREA|VIDEO/.test(document.activeElement?.tagName || '')) return;
+  const f = {ArrowRight:1, PageDown:1, ArrowLeft:-1, PageUp:-1}[e.key];
+  if (!f) return;
+  e.preventDefault();
+  const n = Math.max(0, Math.min(secs.length - 1, cur() + f));
+  secs[n].scrollIntoView();
+});
+document.getElementById('fs').addEventListener('click', () => {
+  try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {}
+});
+}
+</script>
+</body>
+</html>
